@@ -36,22 +36,50 @@ const skills = [
   {
     title: "Programming",
     icon: Code2,
-    items: ["Python", "SQL", "JavaScript", "Data Structures & Algorithms"],
+    items: ["Python 3", "Java", "SQL", "Data Structures & Algorithms"],
   },
   {
-    title: "AI / Machine Learning",
+    title: "GenAI & Machine Learning",
     icon: BrainCircuit,
-    items: ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG"],
+    items: [
+      "Gemini API",
+      "Vertex AI",
+      "RAG",
+      "Agentic AI",
+      "Prompt Engineering",
+      "LangChain",
+      "NLP",
+      "TensorFlow",
+      "Keras",
+      "Scikit-learn",
+    ],
   },
   {
-    title: "Frameworks & Tools",
+    title: "Backend & Frameworks",
     icon: Terminal,
-    items: ["FastAPI", "Streamlit", "LangChain", "Git", "Docker"],
+    items: [
+      "FastAPI",
+      "REST API Design",
+      "Streamlit",
+      "Docker",
+      "Git",
+      "Postman",
+      "Dialogflow",
+      "Agent Development Kit",
+    ],
   },
   {
-    title: "Data & Cloud",
+    title: "Data, Database & Cloud",
     icon: Database,
-    items: ["Pandas", "NumPy", "Scikit-learn", "GCP", "BigQuery"],
+    items: [
+      "Pandas",
+      "NumPy",
+      "PostgreSQL",
+      "SQLite",
+      "Google Cloud Platform",
+      "BigQuery ML",
+      "AutoML",
+    ],
   },
 ];
 
@@ -91,34 +119,51 @@ const projects = [
 const experiences = [
   {
     role: "AI / ML Engineer",
-    company: "Tata Consultancy Services",
-    period: "Professional Experience",
+    company: "Tata Consultancy Services (TCS)",
+    period: "November 2024 – Present",
     description:
-      "Working on AI/ML solutions, automation and intelligent applications for automotive use cases.",
+      "Building LLM applications, agentic AI workflows and cloud-based machine learning solutions.",
     points: [
-      "Developed AI agent workflows using LLMs to generate test scenarios from automotive digital key documentation.",
-      "Documented 100+ digital key vehicle interaction scenarios.",
-      "Worked with Python, NumPy, Keras and Pandas for machine learning model development and optimization.",
-      "Explored GCP Vertex AI, AutoML and BigQuery ML for AI/ML implementation.",
+      "Integrated Gemini API and Vertex AI into production workflows, building prompt engineering pipelines and agentic features with tool calling and RAG that improved workflow efficiency by 25%.",
+      "Implemented cloud-based ML solutions using GCP services including Vertex AI, AutoML and BigQuery ML.",
+      "Built RAG-based LLM workflows over automotive digital key documentation, generating 100+ real-world usage and edge-case scenarios.",
+      "Developed AI agents using Gemini Enterprise and Google Cloud Agent Development Kit (ADK), along with conversational workflows using Dialogflow.",
     ],
   },
 ];
+
+const contactInfo = {
+  name: "Harshal Jain",
+  email: "harshal0412jain@gmail.com",
+  phone: "+91-7014338019",
+  location: "India",
+  linkedin: "https://www.linkedin.com/in/harshal0412jain",
+  github: "https://github.com/Harshal-0412",
+  kaggle: "https://www.kaggle.com/harshal0412",
+  leetcode: "https://leetcode.com/Harshal_412/",
+  codechef: "https://www.codechef.com/users/harshal_412",
+};
 
 const socials = [
   {
     name: "GitHub",
     icon: FaGithub,
-    url: "https://github.com/Harshal-0412",
+    url: contactInfo.github,
   },
   {
     name: "LinkedIn",
     icon: FaLinkedin,
-    url: "#",
+    url: contactInfo.linkedin,
+  },
+  {
+    name: "Kaggle",
+    icon: FaKaggle,
+    url: contactInfo.kaggle,
   },
   {
     name: "Email",
     icon: Mail,
-    url: "mailto:your-email@example.com",
+    url: `mailto:${contactInfo.email}`,
   },
 ];
 
@@ -220,7 +265,7 @@ function Hero() {
           </div>
 
           <p className="mb-4 text-sm font-medium tracking-wide text-zinc-400">
-            HELLO, I'M
+            HELLO, I'M HARSHAL JAIN
           </p>
 
           <h1 className="text-5xl font-bold leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-7xl">
@@ -232,11 +277,11 @@ function Hero() {
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-8 text-zinc-400">
-            I am a technology professional passionate about Python,
-            Artificial Intelligence, Machine Learning and Generative AI.
-            I enjoy building practical solutions that transform ideas
-            into intelligent applications.
-          </p>
+  I'm Harshal Jain, an AI / ML Engineer with 2 years of
+  experience building LLM applications and agentic AI systems.
+  I work with Python, Gemini API, Vertex AI, RAG, FastAPI
+  and Google Cloud to build intelligent solutions.
+</p>
 
           <div className="mt-9 flex flex-wrap gap-4">
             <a href="#projects" className="primary-button">
@@ -342,17 +387,19 @@ function About() {
             </h3>
 
             <p className="leading-8 text-zinc-400">
-              I enjoy working at the intersection of software engineering,
-              data science and artificial intelligence. My interests include
-              developing machine learning solutions, building LLM-powered
-              applications and creating systems that solve real-world problems.
-            </p>
+  I am an AI / ML Engineer at Tata Consultancy Services with
+  experience building LLM-powered applications, agentic AI
+  systems and cloud-based machine learning solutions. My work
+  involves Gemini API, Vertex AI, RAG, tool calling, FastAPI
+  and Google Cloud Platform.
+</p>
 
-            <p className="mt-5 leading-8 text-zinc-400">
-              I continuously explore new technologies, strengthen my
-              problem-solving abilities and work on independent projects
-              to expand my technical expertise.
-            </p>
+<p className="mt-5 leading-8 text-zinc-400">
+  I am passionate about Generative AI, machine learning,
+  backend development and problem solving. I have published
+  deep learning research and solved 600+ Data Structures
+  and Algorithms problems across LeetCode and CodeChef.
+</p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -573,7 +620,7 @@ function Experience() {
 
 function Certifications() {
   return (
-    <section id="certifications" className="section-padding">
+        <section id="certifications" className="section-padding">
       <div className="container-main">
         <SectionHeading
           label="05 / LEARNING"
@@ -596,6 +643,21 @@ function Certifications() {
         </div>
       </div>
     </section>
+//     <section id="certifications" className="section-padding">
+//       <div className="content-card flex items-center gap-5">
+//   <div className="rounded-xl bg-violet-500/10 p-4">
+//     <Award className="text-violet-300" size={28} />
+//   </div>
+//   <div>
+//     <h3 className="font-semibold text-white">
+//       Google Cloud Associate Cloud Engineer
+//     </h3>
+//     <p className="mt-2 text-sm text-zinc-500">
+//       Google Cloud Platform (GCP)
+//     </p>
+//   </div>
+// </div>
+//     </section>
   );
 }
 
@@ -605,26 +667,68 @@ function Contact() {
       <div className="container-main">
         <div className="contact-card text-center">
           <p className="section-label">06 / GET IN TOUCH</p>
+
           <h2 className="mt-5 text-4xl font-bold text-white md:text-5xl">
             Let's build something
             <br />
-            <span className="gradient-text">meaningful together.</span>
+            <span className="gradient-text">
+              meaningful together.
+            </span>
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-zinc-400">
-            I'm always interested in connecting with people, exploring
-            opportunities and discussing ideas around AI, machine learning
-            and technology.
+            I'm Harshal Jain, an AI / ML Engineer interested in
+            Generative AI, machine learning and intelligent applications.
+            Feel free to reach out for professional opportunities,
+            collaborations or technical discussions.
           </p>
 
-          <a
-            href="mailto:your-email@example.com"
-            className="primary-button mt-9"
-          >
-            Get in Touch <Mail size={17} />
-          </a>
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
+            <a
+              href={`mailto:${contactInfo.email}`}
+              className="primary-button"
+            >
+              <Mail size={17} />
+              Email Me
+            </a>
 
-          <div className="mt-10 flex justify-center gap-6">
+            <a
+              href={`tel:${contactInfo.phone}`}
+              className="secondary-button"
+            >
+              <ExternalLink size={17} />
+              Call Me
+            </a>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-lg space-y-4 text-sm text-zinc-400">
+            <p>
+              <Mail className="mr-2 inline text-violet-300" size={17} />
+              <a
+                href={`mailto:${contactInfo.email}`}
+                className="transition hover:text-violet-300"
+              >
+                {contactInfo.email}
+              </a>
+            </p>
+
+            <p>
+              <ExternalLink
+                className="mr-2 inline text-violet-300"
+                size={17}
+              />
+              <a
+                href={`tel:${contactInfo.phone}`}
+                className="transition hover:text-violet-300"
+              >
+                {contactInfo.phone}
+              </a>
+            </p>
+
+            <p>{contactInfo.location}</p>
+          </div>
+
+          <div className="mt-10 flex flex-wrap justify-center gap-6">
             {socials.map(({ name, icon: Icon, url }) => (
               <a
                 key={name}
@@ -632,11 +736,41 @@ function Contact() {
                 aria-label={name}
                 target={url.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noreferrer"
-                className="text-zinc-500 transition hover:text-violet-300"
+                className="flex items-center gap-2 text-sm text-zinc-500 transition hover:text-violet-300"
               >
-                <Icon size={21} />
+                <Icon size={20} />
+                {name}
               </a>
             ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-5 border-t border-white/10 pt-7">
+            <a
+              href={contactInfo.leetcode}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm text-zinc-400 hover:text-violet-300"
+            >
+              LeetCode
+            </a>
+
+            <a
+              href={contactInfo.codechef}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm text-zinc-400 hover:text-violet-300"
+            >
+              CodeChef
+            </a>
+
+            <a
+              href={contactInfo.kaggle}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm text-zinc-400 hover:text-violet-300"
+            >
+              Kaggle
+            </a>
           </div>
         </div>
       </div>
