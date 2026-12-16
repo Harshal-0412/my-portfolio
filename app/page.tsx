@@ -1,6 +1,11 @@
 
 "use client";
 
+import Skills from "../components/sections/Skills";
+import Experience from "../components/sections/Experience";
+import Certifications from "../components/sections/Certifications";
+
+import { SectionHeading } from "../components/ui/SectionHeading";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -32,56 +37,6 @@ const navLinks = [
   "Contact",
 ];
 
-const skills = [
-  {
-    title: "Programming",
-    icon: Code2,
-    items: ["Python 3", "Java", "SQL", "Data Structures & Algorithms"],
-  },
-  {
-    title: "GenAI & Machine Learning",
-    icon: BrainCircuit,
-    items: [
-      "Gemini API",
-      "Vertex AI",
-      "RAG",
-      "Agentic AI",
-      "Prompt Engineering",
-      "LangChain",
-      "NLP",
-      "TensorFlow",
-      "Keras",
-      "Scikit-learn",
-    ],
-  },
-  {
-    title: "Backend & Frameworks",
-    icon: Terminal,
-    items: [
-      "FastAPI",
-      "REST API Design",
-      "Streamlit",
-      "Docker",
-      "Git",
-      "Postman",
-      "Dialogflow",
-      "Agent Development Kit",
-    ],
-  },
-  {
-    title: "Data, Database & Cloud",
-    icon: Database,
-    items: [
-      "Pandas",
-      "NumPy",
-      "PostgreSQL",
-      "SQLite",
-      "Google Cloud Platform",
-      "BigQuery ML",
-      "AutoML",
-    ],
-  },
-];
 
 const projects = [
   {
@@ -116,21 +71,6 @@ const projects = [
   },
 ];
 
-const experiences = [
-  {
-    role: "AI / ML Engineer",
-    company: "Tata Consultancy Services (TCS)",
-    period: "November 2024 – Present",
-    description:
-      "Building LLM applications, agentic AI workflows and cloud-based machine learning solutions.",
-    points: [
-      "Integrated Gemini API and Vertex AI into production workflows, building prompt engineering pipelines and agentic features with tool calling and RAG that improved workflow efficiency by 25%.",
-      "Implemented cloud-based ML solutions using GCP services including Vertex AI, AutoML and BigQuery ML.",
-      "Built RAG-based LLM workflows over automotive digital key documentation, generating 100+ real-world usage and edge-case scenarios.",
-      "Developed AI agents using Gemini Enterprise and Google Cloud Agent Development Kit (ADK), along with conversational workflows using Dialogflow.",
-    ],
-  },
-];
 
 const contactInfo = {
   name: "Harshal Jain",
@@ -167,31 +107,12 @@ const socials = [
   },
 ];
 
-function SectionHeading({
-  label,
-  title,
-  description,
-}: {
-  label: string;
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className="mb-12">
-      <p className="section-label">{label}</p>
-      <h2 className="section-title">{title}</h2>
-      <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-400 md:text-base">
-        {description}
-      </p>
-    </div>
-  );
-}
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/[0.06] bg-[#08090d]/85 backdrop-blur-xl">
+    <header className="site-navbar fixed top-0 z-50 w-full">
       <nav className="container-main flex h-[76px] items-center justify-between">
         <a href="#home" className="text-xl font-bold tracking-tight">
           <span className="text-white">Portfolio</span>
@@ -425,47 +346,6 @@ function About() {
   );
 }
 
-function Skills() {
-  return (
-    <section id="skills" className="section-padding bg-[#0b0c12]">
-      <div className="container-main">
-        <SectionHeading
-          label="02 / TECHNICAL EXPERTISE"
-          title="Skills & technologies."
-          description="Technologies and tools I use to build applications, develop intelligent solutions and solve problems."
-        />
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          {skills.map(({ title, icon: Icon, items }, index) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="content-card"
-            >
-              <div className="mb-6 flex items-center gap-4">
-                <div className="rounded-xl bg-violet-500/10 p-3">
-                  <Icon className="text-violet-300" size={23} />
-                </div>
-                <h3 className="font-semibold text-white">{title}</h3>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {items.map((item) => (
-                  <span key={item} className="skill-tag">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function Projects() {
   return (
@@ -554,116 +434,10 @@ function Projects() {
   );
 }
 
-function Experience() {
-  return (
-    <section id="experience" className="section-padding bg-[#0b0c12]">
-      <div className="container-main">
-        <SectionHeading
-          label="04 / EXPERIENCE"
-          title="Where I've worked."
-          description="My professional journey and the work I've contributed to."
-        />
-
-        <div className="space-y-6">
-          {experiences.map((experience) => (
-            <div key={experience.company} className="content-card">
-              <div className="flex flex-col justify-between gap-3 md:flex-row">
-                <div>
-                  <h3 className="text-xl font-semibold text-white">
-                    {experience.role}
-                  </h3>
-                  <p className="mt-2 text-violet-300">
-                    {experience.company}
-                  </p>
-                </div>
-                <span className="h-fit rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-400">
-                  {experience.period}
-                </span>
-              </div>
-
-              <p className="mt-6 text-sm leading-7 text-zinc-400">
-                {experience.description}
-              </p>
-
-              <ul className="mt-5 space-y-3">
-                {experience.points.map((point) => (
-                  <li
-                    key={point}
-                    className="flex gap-3 text-sm leading-7 text-zinc-400"
-                  >
-                    <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-5 content-card border-dashed">
-          <div className="flex items-center gap-3">
-            <GraduationCap className="text-violet-300" />
-            <div>
-              <h3 className="font-semibold text-white">
-                Internship Experience
-              </h3>
-              <p className="mt-1 text-sm text-zinc-500">
-                Internship details will be added here.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Certifications() {
-  return (
-        <section id="certifications" className="section-padding">
-      <div className="container-main">
-        <SectionHeading
-          label="05 / LEARNING"
-          title="Certifications & achievements."
-          description="Professional certifications, courses and continuous learning milestones."
-        />
-
-        <div className="content-card flex items-center gap-5">
-          <div className="rounded-xl bg-violet-500/10 p-4">
-            <Award className="text-violet-300" size={28} />
-          </div>
-          <div>
-            <h3 className="font-semibold text-white">
-              Certifications coming soon
-            </h3>
-            <p className="mt-2 text-sm text-zinc-500">
-              Your certification details and credential links will be displayed here.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-//     <section id="certifications" className="section-padding">
-//       <div className="content-card flex items-center gap-5">
-//   <div className="rounded-xl bg-violet-500/10 p-4">
-//     <Award className="text-violet-300" size={28} />
-//   </div>
-//   <div>
-//     <h3 className="font-semibold text-white">
-//       Google Cloud Associate Cloud Engineer
-//     </h3>
-//     <p className="mt-2 text-sm text-zinc-500">
-//       Google Cloud Platform (GCP)
-//     </p>
-//   </div>
-// </div>
-//     </section>
-  );
-}
 
 function Contact() {
   return (
-    <section id="contact" className="section-padding bg-[#0b0c12]">
+    <section id="contact" className="section-padding section-muted">
       <div className="container-main">
         <div className="contact-card text-center">
           <p className="section-label">06 / GET IN TOUCH</p>
@@ -780,7 +554,7 @@ function Contact() {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#08090d] text-white">
+    <main className="app-shell">
       <Navbar />
       <Hero />
       <About />
