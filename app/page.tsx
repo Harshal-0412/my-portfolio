@@ -4,6 +4,7 @@
 import Skills from "../components/sections/Skills";
 import Experience from "../components/sections/Experience";
 import Certifications from "../components/sections/Certifications";
+import Projects from "../components/sections/Projects";
 
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { useState } from "react";
@@ -35,40 +36,6 @@ const navLinks = [
   "Experience",
   "Certifications",
   "Contact",
-];
-
-
-const projects = [
-  {
-    number: "01",
-    title: "CSV Chatbot",
-    category: "Generative AI · Data Analytics",
-    description:
-      "An AI-powered application that allows users to upload CSV datasets and ask questions in natural language. The system converts questions into SQL queries and retrieves relevant results.",
-    stack: ["Python", "FastAPI", "Streamlit", "SQLite", "LLM"],
-    github: "https://github.com/Harshal-0412/csv_chatbot",
-    demo: "#",
-  },
-  {
-    number: "02",
-    title: "AI Data Analytics Dashboard",
-    category: "Data Science · Generative AI",
-    description:
-      "An intelligent analytics dashboard that profiles uploaded datasets and uses an LLM to recommend meaningful visualizations and data insights.",
-    stack: ["Python", "Streamlit", "FastAPI", "Pandas", "Gemini API"],
-    github: "#",
-    demo: "#",
-  },
-  {
-    number: "03",
-    title: "CPG Demand Forecast Explanation Generator",
-    category: "AI Agents · Forecasting",
-    description:
-      "A GenAI-powered solution that explains demand forecasts, identifies contributing factors and generates inventory and reorder recommendations.",
-    stack: ["Python", "GenAI", "Streamlit", "LLM", "Pandas"],
-    github: "#",
-    demo: "#",
-  },
 ];
 
 
@@ -345,95 +312,6 @@ function About() {
     </section>
   );
 }
-
-
-function Projects() {
-  return (
-    <section id="projects" className="section-padding">
-      <div className="container-main">
-        <SectionHeading
-          label="03 / SELECTED WORK"
-          title="Projects I've built."
-          description="A collection of projects demonstrating my interest in AI, data science and software development."
-        />
-
-        <div className="space-y-5">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.number}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.12 }}
-              className="project-card"
-            >
-              <div className="flex flex-col justify-between gap-7 lg:flex-row">
-                <div className="flex-1">
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="text-sm text-violet-300">
-                      {project.number}
-                    </span>
-                    <span className="text-xs text-zinc-500">
-                      {project.category}
-                    </span>
-                  </div>
-
-                  <h3 className="text-2xl font-semibold text-white">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-400">
-                    {project.description}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {project.stack.map((item) => (
-                      <span key={item} className="skill-tag">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-3 lg:flex-col lg:items-end lg:justify-center">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="secondary-button"
-                  >
-                    GitHub <FaGithub size={16} />
-                  </a>
-
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="secondary-button"
-                  >
-                    Live Demo <ExternalLink size={16} />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <a
-            href="https://github.com/Harshal-0412"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-violet-300 hover:text-white"
-          >
-            Explore more on GitHub <ArrowUpRight size={17} />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 
 function Contact() {
   return (
